@@ -1,6 +1,7 @@
 # Import cryptography library
 
 from app.key_utils import key32, key64
+from cryptography.fernet import Fernet
 
 
 class Decryptor:
@@ -9,6 +10,10 @@ class Decryptor:
         key64_ = key64(key32_)
 
         # We need to do something with the key...
+        #save the key and create fernet object
+
+        self.key = key64_
+        self.fernet = Fernet(self.key)
 
     def _decrypt(self, data: bytes) -> bytes:
         """
@@ -20,9 +25,9 @@ class Decryptor:
         :param data: Data to be decrypted
         :return: Decrypted data
         """
-        raise NotImplementedError()
+        return self.fernet.decrypt(data)
 
-    def decrypt(self, data) -> bytes:
+    def decrypt(self, data: bytes) -> bytes:
         """
         This method takes encrypted data in the form of a bytes object,
         and decrypts it using the key that was passed in through the

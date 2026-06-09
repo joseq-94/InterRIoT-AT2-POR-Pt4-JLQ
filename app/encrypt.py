@@ -8,7 +8,8 @@ class Encryptor:
         key64_ = key64(key32_)
 
         # We need to do something with the key...
-        # We save the key and the object
+        #save the key and create fernet object
+
         self.key = key64_
         self.fernet = Fernet(self.key)
 
